@@ -89,3 +89,10 @@ tmuxReconcileQueueWithDF <- function(df, queue_path,
           call. = FALSE)
   invisible(queue_path)
 }
+
+## Where a launcher keeps its `...` for the jobs: beside the queue and named after it. A worker reads
+## it when it starts, which on Slurm (or in each new tmux session) can be after another launch from
+## the same folder.
+.dotsPath <- function(queue_path, launcher)
+  file.path(dirname(queue_path),
+            paste0(".", tools::file_path_sans_ext(basename(queue_path)), "_", launcher, "_dots.rds"))

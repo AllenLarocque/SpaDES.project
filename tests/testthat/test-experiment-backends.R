@@ -176,3 +176,20 @@ test_that("experimentResults() says which rows have no result yet", {
                  "1 of 3 rows have results; 1 ERROR, 1 PENDING", fixed = TRUE)
   expect_named(res, "north")
 })
+
+test_that("two experiments whose queues are in one folder keep their own `...` objects and results", {
+  skip_on_cran()
+  skip_on_os("windows")   # runs the Slurm job script with bash
+  td <- withr::local_tempdir()
+  launch <- function(name, ...) suppressMessages(
+    experiment(data.frame(.place = name), run = { paste(.place, mine) }, backend = "slurm", dry_run = TRUE,
+               n_workers = 1L, queue_path = file.path(td, paste0(name, ".rds")),
+               log_dir = file.path(td, "logs", name), snapshot_library = FALSE, ...))
+  first <- launch("first", mine = "of the first")
+  second <- launch("second", mine = "of the second")
+  ## Slurm starts a job long after its launch, when a later launch has already written its own objects
+  for (es in list(first, second))
+    expect_identical(system2("bash", es$job_scripts, stdout = FALSE, stderr = FALSE), 0L)
+  expect_identical(experimentResults(first), list(first = "first of the first"))
+  expect_identical(experimentResults(second), list(second = "second of the second"))
+})

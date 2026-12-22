@@ -173,7 +173,7 @@ library snapshot is taken (\code{snapshot_library} is ignored): the libraries ar
 
 \item{devInstallFun}{\code{NULL} (default) or the \code{installFun} of \code{\link[=newDevLibrary]{newDevLibrary()}}.}
 
-\item{...}{Additional named arguments stored in \code{.sbatch_dots.rds} and
+\item{...}{Additional named arguments stored in \code{.<queue name>_sbatch_dots.rds} and
 loaded into each worker's \code{.GlobalEnv} before sourcing
 \code{global_path}.}
 }

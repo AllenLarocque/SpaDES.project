@@ -48,7 +48,7 @@
 #' @param dry_run If \code{TRUE}, generate the job scripts but do not submit
 #'   them.  Returns a handle whose \code{job_ids} are all \code{NA}.  Useful
 #'   for inspecting what would be submitted.
-#' @param ... Additional named arguments stored in \code{.sbatch_dots.rds} and
+#' @param ... Additional named arguments stored in \code{.<queue name>_sbatch_dots.rds} and
 #'   loaded into each worker's \code{.GlobalEnv} before sourcing
 #'   \code{global_path}.
 #'
@@ -192,7 +192,7 @@ experimentSBATCH <- function(
   if (!is.null(dev_library)) snapshot_library <- FALSE
 
   # -- 2. Save ... args so workers can load complex objects ------------------
-  dots_path <- file.path(dirname(queue_path), ".sbatch_dots.rds")
+  dots_path <- .dotsPath(queue_path, "sbatch")
   dots      <- list(...)
   if (length(dots) > 0L) {
     saveRDS(dots, dots_path)

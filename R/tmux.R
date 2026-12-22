@@ -961,7 +961,7 @@ experimentTmux <- function(df,
     tmuxReconcileQueueWithDF(df, queue_path, onExistingQueue = onExistingQueue)
 
   # Save ... args to RDS so panes can load complex objects (lists, etc.) directly
-  dots_path <- file.path(dirname(queue_path), ".tmux_dots.rds")
+  dots_path <- .dotsPath(queue_path, "tmux")
   if (length(list(...)) > 0L) {
     saveRDS(list(...), dots_path)
   } else if (file.exists(dots_path)) {

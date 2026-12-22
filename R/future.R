@@ -30,7 +30,7 @@
 #'   remote workers (optional; uses installed binary if \code{NULL}).
 #' @param local_pat_file Path to a file containing a GitHub PAT to copy to
 #'   remote workers.
-#' @param ... Additional named arguments stored in \code{.future_dots.rds} and
+#' @param ... Additional named arguments stored in \code{.<queue name>_future_dots.rds} and
 #'   loaded into each worker's \code{.GlobalEnv} before sourcing
 #'   \code{global_path}.
 #'
@@ -230,7 +230,7 @@ experimentParallel <- function(
   )
 
   # -- 2. Save ... args so workers can load complex objects -----------------
-  dots_path <- file.path(dirname(queue_path), ".future_dots.rds")
+  dots_path <- .dotsPath(queue_path, "future")
   dots      <- list(...)
   if (length(dots) > 0L) {
     saveRDS(dots, dots_path)
